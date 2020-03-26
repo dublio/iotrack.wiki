@@ -89,7 +89,7 @@ test1.weight : test2.weight = 8 : 1
 	echo "`cat /sys/block/nvme1n1/dev` high" > /sys/fs/cgroup/test1/io.wrr
 	echo "`cat /sys/block/nvme1n1/dev` low" > /sys/fs/cgroup/test2/io.wrr
 
-# 2. fio test for cgroup test1 and test2
+# 2. fio test result(fio & iotrack) for cgroup test1 and test2
 
 Now we test randread 4KB @numjobs @iodepth
 
@@ -127,6 +127,8 @@ Test script: [https://github.com/dublio/tools/blob/master/shell/fio_script/test.
 	2020-03-26 21:44:42.286  nvme1n1          93138    363.82   12.16    12.16    50.31    50.34    99.97    2.75     0.00     0.00     0.00     0.00     0.00     35.00    98.01    100.00   /test2
 
 ## 2.4 summary
+
+* fio output
 
 	test case     bw         iops       rd_avg_lat   wr_avg_lat   rd_p99_lat   wr_p99_lat
 	=======================================================================================
