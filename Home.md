@@ -105,7 +105,7 @@ Test script: [https://github.com/dublio/tools/blob/master/shell/fio_script/test.
 
 ## 2.1 blk-iocost
 
-	sh test.sh wrr rr 8 32
+	sh test.sh iocost rr 8 32
 
 	Time                     Device           rrqm/s   wrqm/s   r/s      w/s      rMB/s    wMB/s    avgrqkb  avgqu-sz await    r_await  w_await  svctm    %util    conc
 	2020-03-26 21:57:48.134  nvme1n1          0        0        752290   0        2938.63  0.00     4.00     125.13   0.68     0.68     0.00     0.00     100.70   124.26
@@ -118,7 +118,7 @@ Test script: [https://github.com/dublio/tools/blob/master/shell/fio_script/test.
 
 ## 2.2 bfq
 
-	sh test.sh wrr rr 8 32
+	sh test.sh bfq rr 8 32
 
 	Time                     Device           rrqm/s   wrqm/s   r/s      w/s      rMB/s    wMB/s    avgrqkb  avgqu-sz await    r_await  w_await  svctm    %util    conc
 	2020-03-26 22:29:07.501  nvme1n1          0        0        233307   0        911.36   0.00     4.00     546.81   2.44     2.44     0.00     0.00     100.20   545.72
