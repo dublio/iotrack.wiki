@@ -126,10 +126,7 @@ Test script: [https://github.com/dublio/tools/blob/master/shell/fio_script/test.
 	2020-03-26 21:44:42.286  nvme1n1          672514   2627.01  87.83    87.83    49.69    49.66    99.85    0.38     0.02     0.70     19.07    65.92    98.05    99.97    100.00   100.00   /test1
 	2020-03-26 21:44:42.286  nvme1n1          93138    363.82   12.16    12.16    50.31    50.34    99.97    2.75     0.00     0.00     0.00     0.00     0.00     35.00    98.01    100.00   /test2
 
-## 2.4 summary
-
-* fio output
-
+## 2.4 summary (fio output)
 
 	test case     bw         iops       rd_avg_lat   wr_avg_lat   rd_p99_lat   wr_p99_lat
 	=======================================================================================
