@@ -16,7 +16,7 @@ test1.weight : test2.weight = 8 : 1
 # disable io scheduler
 echo none > /sys/block/nvme1n1/queue/scheduler
 
-# configure qos model, which came from the result of iocost_coef_gen.py
+\# configure qos model, which came from the result of iocost_coef_gen.py
 
 echo "259:0 ctrl=user model=linear rbps=3286476297 rseqiops=547837 rrandiops=793881 wbps=2001272356 wseqiops=482243 wrandiops=483037" > /sys/fs/cgroup/io.cost.model
 
