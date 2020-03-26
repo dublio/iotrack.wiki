@@ -96,6 +96,7 @@ Now we test randread 4KB @numjobs @iodepth
 Test script: [https://github.com/dublio/tools/blob/master/shell/fio_script/test.sh
 ](https://github.com/dublio/tools/blob/master/shell/fio_script/test.sh)
 
+* iotrack result
 
 ## 2.1 blk-iocost
 
@@ -124,3 +125,12 @@ Test script: [https://github.com/dublio/tools/blob/master/shell/fio_script/test.
 	2020-03-26 21:44:42.286  nvme1n1          765675   2990.92  100.00   100.00   100.00   100.00   99.91    0.66     0.01     0.62     16.76    57.90    86.12    92.07    99.76    100.00   /
 	2020-03-26 21:44:42.286  nvme1n1          672514   2627.01  87.83    87.83    49.69    49.66    99.85    0.38     0.02     0.70     19.07    65.92    98.05    99.97    100.00   100.00   /test1
 	2020-03-26 21:44:42.286  nvme1n1          93138    363.82   12.16    12.16    50.31    50.34    99.97    2.75     0.00     0.00     0.00     0.00     0.00     35.00    98.01    100.00   /test2
+
+## 2.4 summary
+
+	test case     bw         iops       rd_avg_lat   wr_avg_lat   rd_p99_lat   wr_p99_lat
+	=======================================================================================
+	iocost_test1  1550478    387619     659.76       0.00         1662.00      0.00
+	iocost_test2  1399761    349940     730.83       0.00         1712.00      0.00
+	wrr_test1     2618185    654546     390.59       0.00         1187.00      0.00
+	wrr_test2     362613     90653      2822.62      0.00         4358.00      0.00
