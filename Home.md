@@ -14,6 +14,7 @@ test1.weight : test2.weight = 8 : 1
 
 
 \# disable io scheduler
+
 `echo none > /sys/block/nvme1n1/queue/scheduler`
 
 \# configure qos model, which came from the result of iocost_coef_gen.py
