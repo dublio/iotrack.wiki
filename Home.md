@@ -93,6 +93,8 @@ test1.weight : test2.weight = 8 : 1
 
 Now we test randread 4KB @numjobs @iodepth
 
+Test script: [https://github.com/dublio/tools/blob/master/shell/fio_script/test.sh
+](https://github.com/dublio/tools/blob/master/shell/fio_script/test.sh)
 
 
 ## 2.1 blk-iocost
@@ -102,3 +104,13 @@ Now we test randread 4KB @numjobs @iodepth
 
 
 ## 2.3 nvme-wrr
+
+	sh test.sh wrr rr 8 32
+
+	Time                     Device           rrqm/s   wrqm/s   r/s      w/s      rMB/s    wMB/s    avgrqkb  avgqu-sz await    r_await  w_await  svctm    %util    conc
+	2020-03-26 21:44:42.286  nvme1n1          0        0        765674   0        2990.92  0.00     4.00     224.64   0.66     0.66     0.00     0.00     100.30   223.97
+
+	Time                     Device           io/s     MB/s     %io      %MB      %tm      %dtm     %d2c     await    %hit0    %hit1    %hit2    %hit3    %hit4    %hit5    %hit6    %hit7    cgroup
+	2020-03-26 21:44:42.286  nvme1n1          765675   2990.92  100.00   100.00   100.00   100.00   99.91    0.66     0.01     0.62     16.76    57.90    86.12    92.07    99.76    100.00   /
+	2020-03-26 21:44:42.286  nvme1n1          672514   2627.01  87.83    87.83    49.69    49.66    99.85    0.38     0.02     0.70     19.07    65.92    98.05    99.97    100.00   100.00   /test1
+	2020-03-26 21:44:42.286  nvme1n1          93138    363.82   12.16    12.16    50.31    50.34    99.97    2.75     0.00     0.00     0.00     0.00     0.00     35.00    98.01    100.00   /test2
