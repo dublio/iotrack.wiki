@@ -99,6 +99,16 @@ Test script: [https://github.com/dublio/tools/blob/master/shell/fio_script/test.
 
 ## 2.1 blk-iocost
 
+	sh test.sh wrr rr 8 32
+
+	Time                     Device           rrqm/s   wrqm/s   r/s      w/s      rMB/s    wMB/s    avgrqkb  avgqu-sz await    r_await  w_await  svctm    %util    conc
+	2020-03-26 21:57:48.134  nvme1n1          0        0        752290   0        2938.63  0.00     4.00     125.13   0.68     0.68     0.00     0.00     100.70   124.26
+
+	Time                     Device           io/s     MB/s     %io      %MB      %tm      %dtm     %d2c     await    %hit0    %hit1    %hit2    %hit3    %hit4    %hit5    %hit6    %hit7    cgroup
+	2020-03-26 21:57:48.134  nvme1n1          752291   2938.64  100.00   100.00   100.00   100.00   99.90    0.68     0.00     0.00     0.60     25.72    83.62    99.81    100.00   100.00   /
+	2020-03-26 21:57:48.134  nvme1n1          407105   1590.25  54.12    54.12    49.98    49.97    99.89    0.62     0.00     0.00     0.66     29.75    87.36    99.86    100.00   100.00   /test1
+	2020-03-26 21:57:48.134  nvme1n1          345162   1348.29  45.88    45.88    50.02    50.02    99.91    0.74     0.00     0.00     0.53     20.99    79.22    99.75    100.00   100.00   /test2
+
 
 ## 2.2 bfq
 
