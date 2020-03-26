@@ -118,6 +118,16 @@ Test script: [https://github.com/dublio/tools/blob/master/shell/fio_script/test.
 
 ## 2.2 bfq
 
+	sh test.sh wrr rr 8 32
+
+	Time                     Device           rrqm/s   wrqm/s   r/s      w/s      rMB/s    wMB/s    avgrqkb  avgqu-sz await    r_await  w_await  svctm    %util    conc
+	2020-03-26 22:29:07.501  nvme1n1          0        0        233307   0        911.36   0.00     4.00     546.81   2.44     2.44     0.00     0.00     100.20   545.72
+
+	Time                     Device           io/s     MB/s     %io      %MB      %tm      %dtm     %d2c     await    %hit0    %hit1    %hit2    %hit3    %hit4    %hit5    %hit6    %hit7    cgroup
+	2020-03-26 22:29:07.501  nvme1n1          233312   911.38   100.00   100.00   100.00   100.00   3.79     2.44     21.51    60.41    90.85    99.18    99.88    99.88    99.88    99.88    /
+	2020-03-26 22:29:07.501  nvme1n1          180691   705.82   77.45    77.45    46.01    69.74    5.74     1.45     27.82    65.23    92.19    99.25    99.88    99.88    99.88    99.88    /test1
+	2020-03-26 22:29:07.501  nvme1n1          52551    205.28   22.52    22.52    53.98    30.09    2.11     5.84     0.12     44.13    86.39    98.95    99.88    99.88    99.88    99.88    /test2
+
 
 ## 2.3 nvme-wrr
 
@@ -139,3 +149,5 @@ Test script: [https://github.com/dublio/tools/blob/master/shell/fio_script/test.
 	iocost_test2  1399761    349940     730.83       0.00         1712.00      0.00
 	wrr_test1     2618185    654546     390.59       0.00         1187.00      0.00
 	wrr_test2     362613     90653      2822.62      0.00         4358.00      0.00
+	bfq_test1     714127     178531     1432.43      0.00         489.00       0.00
+	bfq_test2     178821     44705      5721.76      0.00         552.00       0.00
