@@ -104,7 +104,14 @@ Test script: [https://github.com/dublio/tools/blob/master/shell/fio_script/test.
 
 * iotrack result
 
-## 2.1 blk-iocost
+## 2.1 randread vs randread
+
+
+	test1.randread.weight : test2.randread.weight = 8 : 1
+	test1.randread: bs=4K, numjobs=8 , iodepth=32
+	test2.randread: bs=4K, numjobs=8 , iodepth=32
+
+### 2.1.1 blk-iocost
 
 	sh test.sh iocost rr 8 32
 
@@ -117,7 +124,7 @@ Test script: [https://github.com/dublio/tools/blob/master/shell/fio_script/test.
 	2020-03-27 14:18:07.714  nvme1n1          376079   1469.06  49.94    49.94    49.99    49.99    99.91    0.68     0.68     0.00     0.00     0.05     6.58     86.86    99.58    100.00   100.00   /test2
 
 
-## 2.2 bfq
+### 2.1.2 bfq
 
 	sh test.sh bfq rr 8 32
 
@@ -130,7 +137,7 @@ Test script: [https://github.com/dublio/tools/blob/master/shell/fio_script/test.
 	2020-03-27 14:19:34.867  nvme1n1          16894    65.99    8.02     8.02     47.63    15.20    1.43     0.18     12.37    0.28     35.88    66.86    91.10    99.81    99.81    99.81    99.81    /test2
 
 
-## 2.3 nvme-wrr
+### 2.1.3 nvme-wrr
 
 	sh test.sh wrr rr 8 32
 
@@ -142,7 +149,7 @@ Test script: [https://github.com/dublio/tools/blob/master/shell/fio_script/test.
 	2020-03-27 14:21:25.137  nvme1n1          667725   2608.30  87.84    87.84    49.46    49.43    99.85    0.37     0.38     0.17     3.86     27.97    65.84    96.58    99.92    100.00   100.00   /test1
 	2020-03-27 14:21:25.137  nvme1n1          92460    361.17   12.16    12.16    50.54    50.58    99.98    2.77     2.77     0.00     0.00     0.00     0.00     0.00     34.42    97.18    100.00   /test2
 
-## 2.4 summary (fio output)
+### 2.1.4 summary (fio output)
 
 	test case         bw         iops       rd_avg_lat   wr_avg_lat   rd_p99_lat   wr_p99_lat
 	=======================================================================================
@@ -152,3 +159,66 @@ Test script: [https://github.com/dublio/tools/blob/master/shell/fio_script/test.
 	iocost_test2      1466337    366584     697.62       0.00         1613.00      0.00
 	wrr_test1         2635391    658847     387.94       0.00         1236.00      0.00
 	wrr_test2         365428     91357      2801.00      0.00         5537.00      0.00
+
+## 2.2 readrand vs seq write
+
+	test1.randread.weight : test2.write.weight = 8 : 1
+	test1.randread: bs=4K, numjobs=8 , iodepth=32
+	test2.write: bs=256K, numjobs=1 , iodepth=32
+
+### 2.2.1 blk-iocost
+
+	Time: 2020-03-27 18:26:51
+	Device           rrqm/s   wrqm/s   r/s      w/s      rMB/s    wMB/s    avgrqkb  avgqu-sz await    r_await  w_await  svctm    %util    conc
+	nvme1n1          0        0        69990    12272    273.40   1534.00  22.50    277.29   3.85     3.65     4.97     0.00     100.30   276.46
+
+	Device           io/s     MB/s     %io    %byte  %tm    %dtm   %d2c   ad2c     aq2c     %hit0  %hit1  %hit2  %hit3  %hit4  %hit5  %hit6  %hit7  cgroup
+	nvme1n1          82265    1807.53  100.00 100.00 100.00 100.00 99.96  3.85     3.85     0.00   0.12   2.49   16.91  36.58  40.47  43.29  97.56  /
+	nvme1n1          70022    273.52   85.12  15.13  80.75  80.76  99.96  3.65     3.65     0.00   0.14   2.93   19.90  43.00  47.56  50.76  97.15  /test1
+	nvme1n1          12280    1535.00  14.93  84.92  19.29  19.29  99.92  4.97     4.98     0.00   0.00   0.00   0.00   0.00   0.00   0.70   99.97  /test2
+
+### 2.2.2 bfq
+
+	Time: 2020-03-27 18:25:07
+	Device           rrqm/s   wrqm/s   r/s      w/s      rMB/s    wMB/s    avgrqkb  avgqu-sz await    r_await  w_await  svctm    %util    conc
+	nvme1n1          0        0        184600   1082     721.10   135.25   4.72     309.45   1.80     1.32     83.56    0.00     100.20   308.83
+
+	Device           io/s     MB/s     %io    %byte  %tm    %dtm   %d2c   ad2c     aq2c     %hit0  %hit1  %hit2  %hit3  %hit4  %hit5  %hit6  %hit7  cgroup
+	nvme1n1          185669   856.29   100.00 100.00 100.00 100.00 8.37   0.15     1.80     0.70   43.90  84.25  97.32  99.13  99.22  99.48  99.74  /
+	nvme1n1          184352   720.12   99.29  84.10  72.84  85.38  9.82   0.13     1.32     0.70   44.14  84.72  97.88  99.71  99.81  99.81  99.81  /test1
+	nvme1n1          1082     135.25   0.58   15.79  27.15  14.55  4.49   3.77     83.93    0.00   0.00   0.00   0.00   0.00   0.00   42.88  88.26  /test2
+
+### 2.2.3 nvme-wrr
+
+	Time: 2020-03-27 18:24:00
+	Device           rrqm/s   wrqm/s   r/s      w/s      rMB/s    wMB/s    avgrqkb  avgqu-sz await    r_await  w_await  svctm    %util    conc
+	nvme1n1          0        0        161819   9294     632.11   1161.75  10.74    241.37   1.86     1.58     6.72     0.00     100.20   240.89
+
+	Device           io/s     MB/s     %io    %byte  %tm    %dtm   %d2c   ad2c     aq2c     %hit0  %hit1  %hit2  %hit3  %hit4  %hit5  %hit6  %hit7  cgroup
+	nvme1n1          171113   1793.86  100.00 100.00 100.00 100.00 99.94  1.85     1.85     0.00   0.85   7.78   25.45  44.08  59.79  91.28  99.72  /
+	nvme1n1          161741   631.80   94.52  35.22  80.25  80.24  99.93  1.57     1.57     0.00   0.90   8.23   26.92  46.64  63.23  96.52  100.00 /test1
+	nvme1n1          9285     1160.62  5.43   64.70  19.70  19.71  99.95  6.73     6.74     0.00   0.00   0.00   0.00   0.00   0.00   0.00   94.91  /test2
+
+### 2.2.4 none
+
+	Time: 2020-03-27 18:20:49
+	Device           rrqm/s   wrqm/s   r/s      w/s      rMB/s    wMB/s    avgrqkb  avgqu-sz await    r_await  w_await  svctm    %util    conc
+	nvme1n1          0        0        68290    12042    266.76   1505.25  22.59    278.40   3.94     3.75     5.05     0.00     100.20   277.84
+
+	Device           io/s     MB/s     %io    %byte  %tm    %dtm   %d2c   ad2c     aq2c     %hit0  %hit1  %hit2  %hit3  %hit4  %hit5  %hit6  %hit7  cgroup
+	nvme1n1          80332    1772.25  100.00 100.00 100.00 100.00 99.96  3.95     3.96     0.00   0.14   2.79   16.31  35.59  40.04  43.87  91.26  /
+	nvme1n1          68312    266.84   85.04  15.06  80.62  80.63  99.97  3.75     3.75     0.00   0.17   3.28   19.14  41.80  47.05  51.34  89.73  /test1
+	nvme1n1          12049    1506.12  15.00  84.98  19.49  19.48  99.92  5.14     5.14     0.00   0.00   0.00   0.00   0.00   0.00   1.25   100.00 /test2
+
+### 2.2.5 summary
+
+	test case      bw         iops       rd_avg_lat   wr_avg_lat   rd_p99_lat   wr_p99_lat
+	=======================================================================================
+	bfq_test1      814327     203581     1256.19      0.00         593.00       0.00
+	bfq_test2      104758     409        0.00         78196.32     0.00         1052770.00
+	iocost_test1   270467     67616      3784.02      0.00         9371.00      0.00
+	iocost_test2   1541575    6021       0.00         5313.02      0.00         6848.00
+	none_test1     271708     67927      3767.01      0.00         9502.00      0.00
+	none_test2     1541951    6023       0.00         5311.50      0.00         6848.00
+	wrr_test1      775005     193751     1320.17      0.00         4112.00      0.00
+	wrr_test2      1198319    4680       0.00         6835.30      0.00         8847.00
