@@ -2,7 +2,7 @@ Welcome to the iotrack wiki!
 
 # cgroup io weight test for bfq, blk-iocost, nvme-wrr
 
-* kernel code: [https://github.com/dublio/linux/tree/wrr-v5-iotrack-v1](https://github.com/dublio/linux/tree/wrr-v5-iotrack-v1)
+* kernel code: [https://github.com/dublio/linux/tree/wrr-v5-iotrack-v2](https://github.com/dublio/linux/tree/wrr-v5-iotrack-v2)
 * test script: [https://github.com/dublio/tools/blob/master/shell/fio_script/test.sh](https://github.com/dublio/tools/blob/master/shell/fio_script/test.sh)
 * iotrack: [https://github.com/dublio/iotrack](https://github.com/dublio/iotrack)
 
