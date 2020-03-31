@@ -223,7 +223,7 @@ Test script: [https://github.com/dublio/tools/blob/master/shell/fio_script/test.
 	nvme1n1          68312    266.84   85.04  15.06  80.62  80.63  99.97  3.75     3.75     0.00   0.17   3.28   19.14  41.80  47.05  51.34  89.73  /test1
 	nvme1n1          12049    1506.12  15.00  84.98  19.49  19.48  99.92  5.14     5.14     0.00   0.00   0.00   0.00   0.00   0.00   1.25   100.00 /test2
 
-### 2.2.5 summary
+### 2.2.5 summary (fio output)
 
 	test case      bw         iops       rd_avg_lat   wr_avg_lat   rd_p99_lat   wr_p99_lat
 	=======================================================================================
